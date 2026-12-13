@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pomodoro Timer</title>
+  <title>番茄鐘計時器</title>
   <style>
     /* === 1. CSS: Style & Colors === */
     :root {
@@ -22,7 +22,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background-color: var(--bg-color);
       color: var(--text-color);
       min-height: 100vh;
@@ -137,6 +137,12 @@
       cursor: not-allowed;
     }
 
+    footer {
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
     @media (max-width: 400px) {
       .timer-display {
         font-size: 3.6rem;
@@ -150,27 +156,29 @@
 <body>
   <!-- === 2. HTML: Structure & Buttons === -->
   <main class="card">
-    <h1>Pomodoro Timer</h1>
+    <h1>番茄鐘計時器</h1>
 
     <div class="mode-tabs">
-      <button id="focusBtn" class="mode-btn active" type="button">Focus (25 min)</button>
-      <button id="breakBtn" class="mode-btn" type="button">Short Break (5 min)</button>
+      <button id="focusBtn" class="mode-btn active" type="button">專注 (50 分鐘)</button>
+      <button id="breakBtn" class="mode-btn" type="button">休息 (10 分鐘)</button>
     </div>
 
-    <div id="timerDisplay" class="timer-display">25:00</div>
-    <p id="statusText" class="status-text">Time to focus!</p>
+    <div id="timerDisplay" class="timer-display">50:00</div>
+    <p id="statusText" class="status-text">準備好開始專注了！</p>
 
     <div class="controls">
-      <button id="startBtn" class="ctrl-btn btn-primary" type="button">Start</button>
-      <button id="pauseBtn" class="ctrl-btn btn-secondary" type="button" disabled>Pause</button>
-      <button id="resetBtn" class="ctrl-btn btn-secondary" type="button">Reset</button>
+      <button id="startBtn" class="ctrl-btn btn-primary" type="button">開始</button>
+      <button id="pauseBtn" class="ctrl-btn btn-secondary" type="button" disabled>暫停</button>
+      <button id="resetBtn" class="ctrl-btn btn-secondary" type="button">重置</button>
     </div>
+
+    <footer>洪 184</footer>
   </main>
 
   <script>
     // === 3. JS: Timer Settings & Logic ===
-    const FOCUS_MINUTES = 25;
-    const BREAK_MINUTES = 5;
+    const FOCUS_MINUTES = 50;
+    const BREAK_MINUTES = 10;
 
     let currentMode = "focus";
     let remainingSeconds = FOCUS_MINUTES * 60;
@@ -193,7 +201,7 @@
     function updateDisplay() {
       const formatted = formatTime(remainingSeconds);
       timerDisplay.textContent = formatted;
-      document.title = `${formatted} - Pomodoro Timer`;
+      document.title = `${formatted} - 番茄鐘計時器`;
     }
 
     function playBeep() {
@@ -235,12 +243,12 @@
         remainingSeconds = FOCUS_MINUTES * 60;
         focusBtn.classList.add("active");
         breakBtn.classList.remove("active");
-        statusText.textContent = "Time to focus!";
+        statusText.textContent = "準備好開始專注了！";
       } else {
         remainingSeconds = BREAK_MINUTES * 60;
         breakBtn.classList.add("active");
         focusBtn.classList.remove("active");
-        statusText.textContent = "Take a short break!";
+        statusText.textContent = "休息一下吧！";
       }
       updateDisplay();
     }
@@ -255,7 +263,7 @@
 
       startBtn.disabled = true;
       pauseBtn.disabled = false;
-      statusText.textContent = currentMode === "focus" ? "Focusing..." : "Resting...";
+      statusText.textContent = currentMode === "focus" ? "專注倒數中..." : "休息時間中...";
 
       timerInterval = setInterval(() => {
         remainingSeconds -= 1;
@@ -266,15 +274,15 @@
           playBeep();
           statusText.textContent =
             currentMode === "focus"
-              ? "Focus session complete! Time for a break."
-              : "Break is over! Ready to focus?";
+              ? "專注時間結束！該休息一下囉。"
+              : "休息結束！準備好繼續專注了嗎？";
         }
       }, 1000);
     }
 
     function pauseTimer() {
       stopTimer();
-      statusText.textContent = "Paused";
+      statusText.textContent = "已暫停";
     }
 
     function resetTimer() {
